@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام مطعم متكامل لإدارة الطلبات والوجبات والمبيعات والموظفين والرواتب والعقوبات وطباعة الفواتير.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#5f8f78">
+  <link rel="canonical" href="https://example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="نظام مطعم متكامل">
+  <meta property="og:description" content="نظام لإدارة الطلبات والموظفين والمبيعات وطباعة الفواتير في المطاعم.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="نظام مطعم متكامل">
+  <meta name="twitter:description" content="نظام لإدارة الطلبات والموظفين والمبيعات وطباعة الفواتير في المطاعم.">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "نظام مطعم متكامل",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ar",
+      "description": "نظام مطعم متكامل لإدارة الطلبات والوجبات والمبيعات والموظفين والرواتب والعقوبات وطباعة الفواتير.",
+      "url": "https://example.com/"
+    }
+  </script>
+  <title>نظام مطعم متكامل</title>
+  <style>
+    :root {
+      --bg: #eef3ef;
+      --panel: #fbfdfb;
+      --panel-strong: #dce8de;
+      --ink: #223129;
+      --muted: #617468;
+      --accent: #5f8f78;
+      --accent-dark: #486f5d;
+      --line: #d7e1d8;
+      --ok: #4d8a63;
+      --shadow: 0 18px 36px rgba(55, 84, 67, 0.12);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(214, 230, 219, 0.9), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(145, 173, 155, 0.18), transparent 32%),
+        linear-gradient(180deg, #f6faf6 0%, var(--bg) 100%);
+      color: var(--ink);
+    }
+
+    .page-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .hero,
+    .login-showcase,
+    .panel,
+    .workspace-card,
+    .stat-card,
+    .credentials-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(95, 143, 120, 0.96), rgba(72, 111, 93, 0.94));
+      color: #f5fbf6;
+      padding: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+      color: #dff0e4;
+    }
+
+    h1, h2, h3, h4, p {
+      margin-top: 0;
+    }
+
+    .hero h1 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      color: rgba(245, 251, 246, 0.9);
+      font-size: 1.05rem;
+    }
+
+    .login-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 80px);
+    }
+
+    .credentials-card,
+    .panel,
+    .workspace-card,
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid rgba(240, 194, 75, 0.8);
+    }
+
+    .credentials-card {
+      min-width: 260px;
+      padding: 20px;
+      background: linear-gradient(180deg, #edf5ee 0%, #f9fcf9 100%);
+      color: var(--ink);
+    }
+
+    .credentials-title {
+      font-weight: 700;
+    }
+
+    .standalone-login {
+      max-width: 480px;
+      width: 100%;
+      justify-self: end;
+      padding: 24px;
+    }
+
+    .app-grid,
+    .form-stack,
+    .list-stack,
+    .category-sections {
+      display: grid;
+      gap: 18px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cashier-pos {
+      display: grid;
+      gap: 18px;
+    }
+
+    .touch-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .touch-tab {
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #f4f8f4;
+      color: var(--ink);
+      font-weight: 700;
+      min-height: 58px;
+    }
+
+    .touch-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .selection-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f4f8f4 0%, #fbfdfb 100%);
+    }
+
+    .selection-bar strong {
+      font-size: 1.05rem;
+    }
+
+    .selection-bar span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cart-summary {
+      display: grid;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdfb;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .cart-line:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .panel,
+    .workspace-card {
+      padding: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 22px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      background: linear-gradient(180deg, #f2f7f3 0%, #fbfdfb 100%);
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-card strong {
+      font-size: 1.7rem;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    button,
+    a {
+      font: inherit;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffdf7;
+    }
+
+    button,
+    .download-link {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    button:hover,
+    .download-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .secondary-btn {
+      background: var(--panel-strong);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wide-btn {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .list-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdf7;
+    }
+
+    .list-item.selected {
+      border-color: var(--accent);
+      outline: 2px solid rgba(218, 41, 28, 0.2);
+    }
+
+    .list-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #e4efe6;
+    }
+
+    .status-pill.complete {
+      background: rgba(47, 122, 75, 0.14);
+      color: var(--ok);
+    }
+
+    .meta {
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .message-box {
+      min-height: 24px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .category-block h4 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+    }
+
+    .menu-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffdf7;
+    }
+
+    .menu-card.selectable {
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .menu-card.selectable:hover {
+      transform: translateY(-2px);
+    }
+
+    .menu-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(95, 143, 120, 0.18);
+    }
+
+    .order-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .order-picker-grid .menu-card-body {
+      padding: 14px;
+    }
+
+    .order-picker-grid .menu-card-image {
+      height: 170px;
+    }
+
+    .menu-card-image {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      background: #e7efe8;
+    }
+
+    .menu-card-body {
+      padding: 12px;
+    }
+
+    @media (max-width: 1180px) {
+      .touch-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .order-picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .login-page,
+      .dashboard-grid,
+      .stats-row,
+      .hero {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .touch-tabs,
+      .order-picker-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .selection-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .standalone-login {
+        max-width: none;
+        justify-self: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main id="loginPage" class="login-page">
+      <section class="panel standalone-login">
+        <form id="loginForm" class="form-stack">
+          <label>
+            نوع المستخدم
+            <input id="emailInput" type="email" placeholder="example@restaurant.com" required>
+          </label>
+
+          <label>
+            كلمة المرور
+            <input id="passwordInput" type="password" placeholder="أدخل كلمة المرور" required>
+          </label>
+
+          <button type="submit" class="primary-btn">دخول</button>
+        </form>
+
+        <div id="loginMessage" class="message-box"></div>
+      </section>
+    </main>
+
+    <section id="dashboardPage" class="hidden">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Restaurant Operations</p>
+          <h1 id="dashboardTitle">لوحة التحكم</h1>
+          <p id="dashboardSubtitle" class="hero-copy"></p>
+        </div>
+        <div class="credentials-card">
+          <p class="credentials-title">نوع الجلسة</p>
+          <p id="sessionRoleLabel"></p>
+          <button id="logoutBtn" class="secondary-btn wide-btn">تسجيل الخروج</button>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel">
+          <div class="stats-row">
+            <article class="stat-card">
+              <span>الطلبات المفتوحة</span>
+              <strong id="openOrdersCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>الطلبات المكتملة</span>
+              <strong id="completedOrdersCount">0</strong>
+            </article>
+            <article class="stat-card manager-only">
+              <span>إجمالي المبيعات</span>
+              <strong id="totalSalesValue">0 ر.س</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="workspace-card full-span">
+              <div class="card-heading">
+                <h3>الأقسام</h3>
+                <p>الأكلات والمشروبات والوجبات والعروض منفصلة لسهولة الطلب.</p>
+              </div>
+              <div id="menuGallery" class="category-sections"></div>
+            </section>
+
+            <section class="workspace-card full-span">
+              <div class="card-heading">
+                <h3>طلب جديد</h3>
+                <p>واجهة سريعة للكاشير بدون اسم الزبون.</p>
+              </div>
+
+              <form id="orderForm" class="form-stack">
+                <div>
+                  <h4>اختر الصنف</h4>
+                  <div id="orderCategoryTabs" class="touch-tabs"></div>
+                  <div id="selectedItemSummary" class="selection-bar"></div>
+                  <div id="orderMenuPicker" class="order-picker-grid"></div>
+                  <div id="cartSummary" class="cart-summary"></div>
+                </div>
+
+                <label>
+                  الكمية
+                  <input id="quantityInput" type="number" min="1" value="1" required>
+                </label>
+
+                <div class="button-row">
+                  <button type="submit" class="primary-btn">إضافة الطلب</button>
+                  <button type="button" id="completeOrderBtn" class="secondary-btn">إكمال الطلب المحدد</button>
+                </div>
+                <button type="button" id="resetMenuFormBtn" class="secondary-btn">إلغاء التعديل</button>
+              </form>
+            </section>
+
+            <section class="workspace-card">
+              <div class="card-heading">
+                <h3>قائمة الطلبات</h3>
+                <p>اختر أي طلب ثم أكمله من زر الكاشير.</p>
+              </div>
+              <div id="orderList" class="list-stack"></div>
+              <button type="button" id="printInvoiceBtn" class="secondary-btn wide-btn">طباعة الفاتورة المحددة</button>
+            </section>
+
+            <section class="workspace-card manager-only">
+              <div class="card-heading">
+                <h3>الموظفون والرواتب</h3>
+                <p>عرض الموظفين الحاليين ورواتبهم الشهرية.</p>
+              </div>
+
+              <div id="employeeList" class="list-stack"></div>
+            </section>
+
+            <section class="workspace-card manager-only">
+              <div class="card-heading">
+                <h3>تقارير المبيعات</h3>
+                <p>حدد وقتًا وتاريخًا لمعرفة عدد المبيعات وإجماليها.</p>
+              </div>
+
+              <form id="salesFilterForm" class="form-stack">
+                <label>
+                  من
+                  <input id="salesStart" type="datetime-local">
+                </label>
+
+                <label>
+                  إلى
+                  <input id="salesEnd" type="datetime-local">
+                </label>
+
+                <button type="submit" class="primary-btn">عرض التقرير</button>
+              </form>
+
+              <div id="salesSummary" class="list-item"></div>
+              <div id="salesList" class="list-stack"></div>
+            </section>
+
+            <section class="workspace-card manager-only">
+              <div class="card-heading">
+                <h3>إدارة الأصناف</h3>
+                <p>المدير يستطيع إضافة أصناف جديدة مع التصنيف.</p>
+              </div>
+
+              <form id="menuForm" class="form-stack">
+                <label>
+                  اسم الصنف
+                  <input id="menuName" type="text" placeholder="مثال: وجبة دجاج" required>
+                </label>
+
+                <label>
+                  التصنيف
+                  <select id="menuCategory">
+                    <option value="food">الأكلات</option>
+                    <option value="drinks">المشروبات</option>
+                    <option value="meals">الوجبات</option>
+                    <option value="offers">العروض</option>
+                  </select>
+                </label>
+
+                <label>
+                  السعر
+                  <input id="menuPrice" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                </label>
+
+                <button type="submit" class="primary-btn">إضافة الصنف</button>
+              </form>
+
+              <div id="menuList" class="list-stack"></div>
+            </section>
+
+            <section class="workspace-card manager-only">
+              <div class="card-heading">
+                <h3>تغيير كلمات المرور</h3>
+                <p>هذه الصلاحية للمدير فقط.</p>
+              </div>
+
+              <form id="passwordForm" class="form-stack">
+                <label>
+                  الحساب
+                  <select id="passwordRole">
+                    <option value="cashier">Cashier</option>
+                    <option value="manager">Manager</option>
+                  </select>
+                </label>
+
+                <label>
+                  كلمة المرور الجديدة
+                  <input id="newPassword" type="text" placeholder="كلمة مرور جديدة" required>
+                </label>
+
+                <button type="submit" class="primary-btn">حفظ</button>
+              </form>
+
+              <form id="emailForm" class="form-stack">
+                <label>
+                  الحساب
+                  <select id="emailRole">
+                    <option value="cashier">Cashier</option>
+                    <option value="manager">Manager</option>
+                  </select>
+                </label>
+
+                <label>
+                  الإيميل الجديد
+                  <input id="newEmail" type="email" placeholder="new@restaurant.com" required>
+                </label>
+
+                <button type="submit" class="primary-btn">حفظ الإيميل</button>
+              </form>
+
+              <div id="passwordMessage" class="message-box"></div>
+            </section>
+          </div>
+
+          <div id="dashboardMessage" class="message-box"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const categoryLabels = {
+      food: "الأكلات",
+      drinks: "المشروبات",
+      meals: "الوجبات",
+      offers: "العروض",
+    };
+
+    const defaultCredentials = {
+      cashier: { email: "cashier@restaurant.com", password: "cashier123" },
+      manager: { email: "manager@restaurant.com", password: "manager456" },
+    };
+
+    const state = {
+      currentRole: null,
+      selectedOrderId: null,
+      selectedMenuItemId: 11,
+      activeOrderCategory: "meals",
+      editMenuItemId: null,
+      credentials: loadCredentials(),
+      employees: [
+        { id: 1, name: "أحمد خالد", role: "كاشير", salary: 4200 },
+        { id: 2, name: "سارة علي", role: "مشرفة صالة", salary: 5100 },
+        { id: 3, name: "محمد فهد", role: "طباخ", salary: 5600 },
+        { id: 4, name: "نور سالم", role: "مساعد مدير", salary: 6800 },
+      ],
+      menu: [
+        { id: 1, name: "Cheese Burger", category: "food", price: 21, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/A%20cheeseburger.jpg" },
+        { id: 2, name: "Double Beef Burger", category: "food", price: 29, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger.jpg" },
+        { id: 3, name: "Spicy Chicken Sandwich", category: "food", price: 24, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger%20%282%29.jpg" },
+        { id: 4, name: "Chicken Nuggets 6 pcs", category: "food", price: 18, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Chickennuggets.jpg" },
+        { id: 5, name: "French Fries Small", category: "food", price: 8, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/French%20Fries.JPG" },
+        { id: 6, name: "French Fries Large", category: "food", price: 12, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/French%20Fries.jpg" },
+        { id: 7, name: "Vanilla Sundae", category: "food", price: 10, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Ice%20cream%20sundae.jpg" },
+        { id: 8, name: "Apple Pie", category: "food", price: 11, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Apple%20pie%20slice.jpg" },
+        { id: 9, name: "Pepsi", category: "drinks", price: 7, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cola%20drinks.jpg" },
+        { id: 10, name: "Orange Juice", category: "drinks", price: 9, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Orange-juice.png" },
+        { id: 17, name: "Water", category: "drinks", price: 3, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bottle%20of%20water.jpg" },
+        { id: 18, name: "Citrus Drink", category: "drinks", price: 8, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lemonade.jpg" },
+        { id: 11, name: "Big Burger Meal", category: "meals", price: 32, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger.jpg" },
+        { id: 12, name: "Crispy Chicken Meal", category: "meals", price: 31, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Chickennuggets.jpg" },
+        { id: 13, name: "Kids Meal", category: "meals", price: 24, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/French%20Fries.JPG" },
+        { id: 14, name: "Family Box Offer", category: "offers", price: 59, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/My%20Chicken%20Nuggets.jpg" },
+        { id: 15, name: "Lunch Combo Offer", category: "offers", price: 27, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger.png" },
+        { id: 16, name: "2 Burgers Deal", category: "offers", price: 39, image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Homemade%20cheeseburger.jpg" },
+      ],
+      orders: [
+        {
+          id: 1,
+          customer: "Order #1",
+          code: "MC4821",
+          items: [
+            { itemId: 1, name: "Cheese Burger", quantity: 2, unitPrice: 21, total: 42 },
+            { itemId: 9, name: "Cola", quantity: 1, unitPrice: 7, total: 7 },
+          ],
+          totalAmount: 49,
+          status: "complete",
+          createdBy: "cashier",
+        },
+      ],
+      salesRecords: [
+        { id: 101, itemId: 11, quantity: 1, amount: 32, soldAt: "2026-04-23T12:15", cashier: "أحمد خالد" },
+        { id: 102, itemId: 1, quantity: 2, amount: 42, soldAt: "2026-04-23T14:40", cashier: "أحمد خالد" },
+        { id: 103, itemId: 14, quantity: 1, amount: 59, soldAt: "2026-04-23T19:05", cashier: "سارة علي" },
+        { id: 104, itemId: 9, quantity: 3, amount: 21, soldAt: "2026-04-24T10:10", cashier: "أحمد خالد" },
+        { id: 105, itemId: 12, quantity: 2, amount: 62, soldAt: "2026-04-24T13:25", cashier: "سارة علي" },
+        { id: 106, itemId: 16, quantity: 1, amount: 39, soldAt: "2026-04-24T17:45", cashier: "أحمد خالد" },
+      ],
+      currentCart: [],
+      orderSequence: 2,
+    };
+
+    state.employees = state.employees.map((employee, index) => ({
+      lateCount: 0,
+      penalty: 0,
+      penaltyReason: "",
+      email: `employee${index + 1}@restaurant.com`,
+      ...employee,
+    }));
+
+    const loginPage = document.getElementById("loginPage");
+    const dashboardPage = document.getElementById("dashboardPage");
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginMessage = document.getElementById("loginMessage");
+    const dashboardMessage = document.getElementById("dashboardMessage");
+    const dashboardTitle = document.getElementById("dashboardTitle");
+    const dashboardSubtitle = document.getElementById("dashboardSubtitle");
+    const sessionRoleLabel = document.getElementById("sessionRoleLabel");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const orderCategoryTabs = document.getElementById("orderCategoryTabs");
+    const selectedItemSummary = document.getElementById("selectedItemSummary");
+    const orderForm = document.getElementById("orderForm");
+    const completeOrderBtn = document.getElementById("completeOrderBtn");
+    const orderMenuPicker = document.getElementById("orderMenuPicker");
+    const cartSummary = document.getElementById("cartSummary");
+    const quantityInput = document.getElementById("quantityInput");
+    const orderList = document.getElementById("orderList");
+    const menuForm = document.getElementById("menuForm");
+    const menuName = document.getElementById("menuName");
+    const menuCategory = document.getElementById("menuCategory");
+    const menuPrice = document.getElementById("menuPrice");
+    const resetMenuFormBtn = document.getElementById("resetMenuFormBtn");
+    const menuList = document.getElementById("menuList");
+    const menuGallery = document.getElementById("menuGallery");
+    const employeeList = document.getElementById("employeeList");
+    const salesFilterForm = document.getElementById("salesFilterForm");
+    const salesStart = document.getElementById("salesStart");
+    const salesEnd = document.getElementById("salesEnd");
+    const salesSummary = document.getElementById("salesSummary");
+    const salesList = document.getElementById("salesList");
+    const passwordForm = document.getElementById("passwordForm");
+    const passwordRole = document.getElementById("passwordRole");
+    const newPassword = document.getElementById("newPassword");
+    const emailForm = document.getElementById("emailForm");
+    const emailRole = document.getElementById("emailRole");
+    const newEmail = document.getElementById("newEmail");
+    const passwordMessage = document.getElementById("passwordMessage");
+    const openOrdersCount = document.getElementById("openOrdersCount");
+    const completedOrdersCount = document.getElementById("completedOrdersCount");
+    const totalSalesValue = document.getElementById("totalSalesValue");
+    const printInvoiceBtn = document.getElementById("printInvoiceBtn");
+
+    function loadCredentials() {
+      const saved = localStorage.getItem("restaurantSingleFileCredentials");
+      if (!saved) {
+        return { ...defaultCredentials };
+      }
+
+      const parsed = JSON.parse(saved);
+      if (typeof parsed.cashier === "string") {
+        return { ...defaultCredentials };
+      }
+
+      return parsed;
+    }
+
+    function persistCredentials() {
+      localStorage.setItem("restaurantSingleFileCredentials", JSON.stringify(state.credentials));
+    }
+
+    function currency(value) {
+      return new Intl.NumberFormat("ar-SA", {
+        style: "currency",
+        currency: "SAR",
+        maximumFractionDigits: 2,
+      }).format(value);
+    }
+
+    function getMenuItem(itemId) {
+      return state.menu.find((item) => item.id === itemId);
+    }
+
+    function formatDateTime(value) {
+      return new Intl.DateTimeFormat("ar-SA", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date(value));
+    }
+
+    function generateOrderCode() {
+      const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const randomLetters = Array.from({ length: 2 }, () => letters[Math.floor(Math.random() * letters.length)]).join("");
+      const randomNumbers = Math.floor(1000 + Math.random() * 9000);
+      return `${randomLetters}${randomNumbers}`;
+    }
+
+    function getCartTotal() {
+      return state.currentCart.reduce((sum, line) => sum + line.total, 0);
+    }
+
+    function updateRoleVisibility() {
+      const managerOnly = document.querySelectorAll(".manager-only");
+      const isManager = state.currentRole === "manager";
+      managerOnly.forEach((node) => node.classList.toggle("hidden", !isManager));
+    }
+
+    function ensureSelectedItemInActiveCategory() {
+      const selectedItem = getMenuItem(state.selectedMenuItemId);
+      if (selectedItem && selectedItem.category === state.activeOrderCategory) {
+        return;
+      }
+
+      const firstItem = state.menu.find((item) => item.category === state.activeOrderCategory);
+      if (firstItem) {
+        state.selectedMenuItemId = firstItem.id;
+      }
+    }
+
+    function renderOrderCategoryTabs() {
+      orderCategoryTabs.innerHTML = "";
+
+      Object.entries(categoryLabels).forEach(([key, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `touch-tab ${state.activeOrderCategory === key ? "active" : ""}`;
+        button.textContent = label;
+        button.addEventListener("click", () => {
+          state.activeOrderCategory = key;
+          ensureSelectedItemInActiveCategory();
+          renderOrderCategoryTabs();
+          renderOrderMenuPicker();
+          renderSelectedItemSummary();
+        });
+        orderCategoryTabs.appendChild(button);
+      });
+    }
+
+    function renderSelectedItemSummary() {
+      const item = getMenuItem(state.selectedMenuItemId);
+      if (!item) {
+        selectedItemSummary.innerHTML = "";
+        return;
+      }
+
+      selectedItemSummary.innerHTML = `
+        <div>
+          <strong>${item.name}</strong>
+          <span>${categoryLabels[item.category]}</span>
+        </div>
+        <strong>${currency(item.price)}</strong>
+      `;
+    }
+
+    function renderCurrentCart() {
+      cartSummary.innerHTML = "";
+
+      if (!state.currentCart.length) {
+        cartSummary.innerHTML = `
+          <div class="list-item-top">
+            <strong>الطلب الحالي فارغ</strong>
+            <span>${currency(0)}</span>
+          </div>
+          <p class="meta">اختر الأصناف ثم أضفها إلى نفس الطلب قبل الدفع.</p>
+        `;
+        return;
+      }
+
+      state.currentCart.forEach((line) => {
+        const row = document.createElement("div");
+        row.className = "cart-line";
+        row.innerHTML = `
+          <strong>${line.name} x ${line.quantity}</strong>
+          <span>${currency(line.total)}</span>
+        `;
+        cartSummary.appendChild(row);
+      });
+
+      const footer = document.createElement("div");
+      footer.className = "list-item-top";
+      footer.innerHTML = `
+        <strong>إجمالي الطلب الحالي</strong>
+        <span>${currency(getCartTotal())}</span>
+      `;
+      cartSummary.appendChild(footer);
+    }
+
+    function renderOrderMenuPicker() {
+      orderMenuPicker.innerHTML = "";
+      ensureSelectedItemInActiveCategory();
+
+      const items = state.menu.filter((item) => item.category === state.activeOrderCategory);
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `menu-card selectable ${state.selectedMenuItemId === item.id ? "selected" : ""}`;
+        card.innerHTML = `
+          <img class="menu-card-image" src="${item.image}" alt="${item.name}">
+          <div class="menu-card-body">
+            <div class="list-item-top">
+              <strong>${item.name}</strong>
+              <span>${currency(item.price)}</span>
+            </div>
+            <p class="meta">${categoryLabels[item.category]}</p>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.selectedMenuItemId = item.id;
+          renderOrderMenuPicker();
+          renderSelectedItemSummary();
+        });
+        orderMenuPicker.appendChild(card);
+      });
+    }
+
+    function renderMenuGallery() {
+      menuGallery.innerHTML = "";
+      Object.keys(categoryLabels).forEach((categoryKey) => {
+        const items = state.menu.filter((item) => item.category === categoryKey);
+        if (!items.length) return;
+
+        const section = document.createElement("section");
+        section.className = "category-block";
+        section.innerHTML = `<h4>${categoryLabels[categoryKey]}</h4>`;
+
+        const grid = document.createElement("div");
+        grid.className = "menu-card-grid";
+
+        items.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "menu-card";
+          card.innerHTML = `
+            <img class="menu-card-image" src="${item.image}" alt="${item.name}">
+            <div class="menu-card-body">
+              <div class="list-item-top">
+                <strong>${item.name}</strong>
+                <span>${currency(item.price)}</span>
+              </div>
+              <p class="meta">${categoryLabels[item.category]}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        menuGallery.appendChild(section);
+      });
+    }
+
+    function renderMenuList() {
+      menuList.innerHTML = "";
+      Object.keys(categoryLabels).forEach((categoryKey) => {
+        const items = state.menu.filter((item) => item.category === categoryKey);
+        if (!items.length) return;
+
+        const section = document.createElement("section");
+        section.className = "category-block";
+        section.innerHTML = `<h4>${categoryLabels[categoryKey]}</h4>`;
+
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          row.innerHTML = `
+            <div class="list-item-top">
+              <strong>${item.name}</strong>
+              <span>${currency(item.price)}</span>
+            </div>
+            <p class="meta">تصنيف: ${categoryLabels[item.category]}</p>
+          `;
+          section.appendChild(row);
+        });
+
+        menuList.appendChild(section);
+      });
+    }
+
+    function renderEmployees() {
+      employeeList.innerHTML = "";
+      state.employees.forEach((employee) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div class="list-item-top">
+            <strong>${employee.name}</strong>
+            <span>${currency(employee.salary)}</span>
+          </div>
+          <p class="meta">الوظيفة: ${employee.role}</p>
+        `;
+        employeeList.appendChild(row);
+      });
+    }
+
+    function getFilteredSales() {
+      const startValue = salesStart.value ? new Date(salesStart.value) : null;
+      const endValue = salesEnd.value ? new Date(salesEnd.value) : null;
+
+      return state.salesRecords.filter((sale) => {
+        const soldDate = new Date(sale.soldAt);
+        if (startValue && soldDate < startValue) {
+          return false;
+        }
+        if (endValue && soldDate > endValue) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSalesReport() {
+      const filteredSales = getFilteredSales();
+      const totalAmount = filteredSales.reduce((sum, sale) => sum + sale.amount, 0);
+
+      salesSummary.innerHTML = `
+        <div class="list-item-top">
+          <strong>عدد المبيعات: ${filteredSales.length}</strong>
+          <span>${currency(totalAmount)}</span>
+        </div>
+        <p class="meta">النتيجة حسب التاريخ والوقت المحدد.</p>
+      `;
+
+      salesList.innerHTML = "";
+
+      if (!filteredSales.length) {
+        const empty = document.createElement("div");
+        empty.className = "list-item";
+        empty.textContent = "لا توجد مبيعات ضمن هذه الفترة.";
+        salesList.appendChild(empty);
+        return;
+      }
+
+      filteredSales
+        .slice()
+        .sort((a, b) => new Date(b.soldAt) - new Date(a.soldAt))
+        .forEach((sale) => {
+          const item = getMenuItem(sale.itemId);
+          const row = document.createElement("div");
+          row.className = "list-item";
+          row.innerHTML = `
+            <div class="list-item-top">
+              <strong>${item ? item.name : "صنف"}</strong>
+              <span>${currency(sale.amount)}</span>
+            </div>
+            <p class="meta">الكمية: ${sale.quantity} | الوقت: ${formatDateTime(sale.soldAt)} | الموظف: ${sale.cashier}</p>
+          `;
+          salesList.appendChild(row);
+        });
+    }
+
+    function renderOrders() {
+      orderList.innerHTML = "";
+
+      if (!state.orders.length) {
+        const empty = document.createElement("div");
+        empty.className = "list-item";
+        empty.textContent = "لا توجد طلبات بعد.";
+        orderList.appendChild(empty);
+        return;
+      }
+
+      state.orders.forEach((order) => {
+        const item = getMenuItem(order.itemId);
+        const total = item.price * order.quantity;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `list-item ${state.selectedOrderId === order.id ? "selected" : ""}`;
+        card.innerHTML = `
+          <div class="list-item-top">
+            <strong>${order.customer}</strong>
+            <span class="status-pill ${order.status === "complete" ? "complete" : ""}">${order.status}</span>
+          </div>
+          <div>${item.name} x ${order.quantity}</div>
+          <p class="meta">الإجمالي: ${currency(total)} | بواسطة: ${order.createdBy}</p>
+        `;
+        card.addEventListener("click", () => {
+          state.selectedOrderId = order.id;
+          renderOrders();
+        });
+        orderList.appendChild(card);
+      });
+    }
+
+    function renderStats() {
+      const openOrders = state.orders.filter((order) => order.status === "open");
+      const completedOrders = state.orders.filter((order) => order.status === "complete");
+      const totalSales = state.salesRecords.reduce((sum, sale) => sum + sale.amount, 0);
+
+      openOrdersCount.textContent = String(openOrders.length);
+      completedOrdersCount.textContent = String(completedOrders.length);
+      totalSalesValue.textContent = currency(totalSales);
+    }
+
+    function renderCurrentCart() {
+      cartSummary.innerHTML = "";
+
+      if (!state.currentCart.length) {
+        cartSummary.innerHTML = `
+          <div class="list-item-top">
+            <strong>الطلب الحالي فارغ</strong>
+            <span>${currency(0)}</span>
+          </div>
+          <p class="meta">أضف أكثر من صنف ثم ادفع مرة واحدة.</p>
+        `;
+        return;
+      }
+
+      state.currentCart.forEach((line) => {
+        const row = document.createElement("div");
+        row.className = "cart-line";
+        row.innerHTML = `
+          <strong>${line.name} x ${line.quantity}</strong>
+          <span>${currency(line.total)}</span>
+        `;
+        cartSummary.appendChild(row);
+      });
+
+      const footer = document.createElement("div");
+      footer.className = "list-item-top";
+      footer.innerHTML = `
+        <strong>إجمالي الطلب الحالي</strong>
+        <span>${currency(getCartTotal())}</span>
+      `;
+      cartSummary.appendChild(footer);
+    }
+
+    function renderOrders() {
+      orderList.innerHTML = "";
+
+      if (!state.orders.length) {
+        const empty = document.createElement("div");
+        empty.className = "list-item";
+        empty.textContent = "لا توجد طلبات بعد.";
+        orderList.appendChild(empty);
+        return;
+      }
+
+      state.orders.forEach((order) => {
+        const itemsSummary = (order.items || [])
+          .map((item) => `${item.name} x ${item.quantity}`)
+          .join(" | ");
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `list-item ${state.selectedOrderId === order.id ? "selected" : ""}`;
+        card.innerHTML = `
+          <div class="list-item-top">
+            <strong>${order.customer}</strong>
+            <strong>${order.code || "-"}</strong>
+          </div>
+          <div class="list-item-top">
+            <span class="status-pill ${order.status === "complete" ? "complete" : ""}">${order.status}</span>
+            <span>${currency(order.totalAmount || 0)}</span>
+          </div>
+          <div>${itemsSummary}</div>
+          <p class="meta">بواسطة: ${order.createdBy}</p>
+        `;
+        card.addEventListener("click", () => {
+          state.selectedOrderId = order.id;
+          renderOrders();
+        });
+        orderList.appendChild(card);
+      });
+    }
+
+    function renderStats() {
+      const openOrders = state.currentCart.length ? [1] : [];
+      const completedOrders = state.orders.filter((order) => order.status === "complete");
+      const totalSales = state.salesRecords.reduce((sum, sale) => sum + sale.amount, 0);
+
+      openOrdersCount.textContent = String(openOrders.length);
+      completedOrdersCount.textContent = String(completedOrders.length);
+      totalSalesValue.textContent = currency(totalSales);
+    }
+
+    function printInvoice(order) {
+      const rows = (order.items || [])
+        .map((item) => `<tr><td>${item.name}</td><td>${item.quantity}</td><td>${currency(item.total)}</td></tr>`)
+        .join("");
+      const receiptWindow = window.open("", "_blank", "width=480,height=720");
+
+      if (!receiptWindow) {
+        dashboardMessage.textContent = "تعذر فتح نافذة الطباعة.";
+        return;
+      }
+
+      receiptWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8">
+          <title>فاتورة ${order.code || ""}</title>
+          <style>
+            body { font-family: Tahoma, sans-serif; padding: 24px; color: #222; }
+            h1, p { margin: 0 0 12px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+            th, td { border-bottom: 1px solid #ddd; padding: 10px 6px; text-align: right; }
+            .total { margin-top: 16px; font-size: 18px; font-weight: 700; }
+          </style>
+        </head>
+        <body>
+          <h1>فاتورة طلب</h1>
+          <p>رقم الطلب: <strong>${order.code || "-"}</strong></p>
+          <p>اسم الطلب: <strong>${order.customer}</strong></p>
+          <table>
+            <thead>
+              <tr>
+                <th>الصنف</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <p class="total">الإجمالي النهائي: ${currency(order.totalAmount || 0)}</p>
+        </body>
+        </html>
+      `);
+      receiptWindow.document.close();
+      receiptWindow.focus();
+      receiptWindow.print();
+    }
+
+    function renderAll() {
+      renderOrderCategoryTabs();
+      renderOrderMenuPicker();
+      renderSelectedItemSummary();
+      renderCurrentCart();
+      renderMenuList();
+      renderEmployees();
+      renderSalesReport();
+      renderOrders();
+      renderStats();
+      updateRoleVisibility();
+      if (menuGallery && menuGallery.parentElement) {
+        menuGallery.parentElement.classList.add("hidden");
+      }
+    }
+
+    function showDashboard(role) {
+      state.currentRole = role;
+      loginPage.classList.add("hidden");
+      dashboardPage.classList.remove("hidden");
+      dashboardTitle.textContent = role === "manager" ? "لوحة المدير" : "لوحة الكاشير";
+      dashboardSubtitle.textContent =
+        role === "manager"
+          ? "صلاحيات المدير: التقارير، إدارة الأصناف، وتغيير كلمات المرور."
+          : "صلاحيات الكاشير: إضافة الطلبات وإكمالها بسرعة.";
+      sessionRoleLabel.textContent = role;
+      loginMessage.textContent = "";
+      renderAll();
+    }
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const role = roleSelect.value;
+      const password = passwordInput.value.trim();
+
+      if (state.credentials[role] !== password) {
+        loginMessage.textContent = "كلمة المرور غير صحيحة لهذا الحساب.";
+        return;
+      }
+
+      showDashboard(role);
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      state.currentRole = null;
+      state.selectedOrderId = null;
+      passwordInput.value = "";
+      dashboardMessage.textContent = "";
+      passwordMessage.textContent = "";
+      dashboardPage.classList.add("hidden");
+      loginPage.classList.remove("hidden");
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!state.currentRole) return;
+
+      const newOrder = {
+        id: Date.now(),
+        customer: `Order #${state.orderSequence}`,
+        itemId: Number(state.selectedMenuItemId),
+        quantity: Number(quantityInput.value),
+        status: "open",
+        createdBy: state.currentRole,
+      };
+
+      state.orderSequence += 1;
+      state.orders.unshift(newOrder);
+      state.selectedOrderId = newOrder.id;
+      quantityInput.value = "1";
+      dashboardMessage.textContent = "تمت إضافة الطلب بنجاح.";
+      renderAll();
+    });
+
+    completeOrderBtn.addEventListener("click", () => {
+      const selectedOrder = state.orders.find((order) => order.id === state.selectedOrderId);
+
+      if (!selectedOrder) {
+        dashboardMessage.textContent = "اختر طلبًا أولًا.";
+        return;
+      }
+
+      if (selectedOrder.status === "complete") {
+        dashboardMessage.textContent = "هذا الطلب مكتمل بالفعل.";
+        return;
+      }
+
+      selectedOrder.status = "complete";
+      const item = getMenuItem(selectedOrder.itemId);
+      state.salesRecords.push({
+        id: Date.now(),
+        itemId: selectedOrder.itemId,
+        quantity: selectedOrder.quantity,
+        amount: item.price * selectedOrder.quantity,
+        soldAt: new Date().toISOString().slice(0, 16),
+        cashier: state.currentRole === "manager" ? "المدير" : "الكاشير",
+      });
+      dashboardMessage.textContent = "تم إكمال الطلب.";
+      renderAll();
+    });
+
+    menuForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (state.currentRole !== "manager") {
+        passwordMessage.textContent = "هذه الصلاحية للمدير فقط.";
+        return;
+      }
+
+      state.menu.push({
+        id: Date.now(),
+        name: menuName.value.trim(),
+        category: menuCategory.value,
+        price: Number(menuPrice.value),
+        image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger.jpg",
+      });
+
+      menuName.value = "";
+      menuCategory.value = "food";
+      menuPrice.value = "";
+      passwordMessage.textContent = "";
+      renderAll();
+    });
+
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (state.currentRole !== "manager") {
+        passwordMessage.textContent = "هذه الصلاحية للمدير فقط.";
+        return;
+      }
+
+      if (!newPassword.value.trim()) {
+        passwordMessage.textContent = "كلمة المرور لا يمكن أن تكون فارغة.";
+        return;
+      }
+
+      state.credentials[passwordRole.value] = newPassword.value.trim();
+      persistCredentials();
+      passwordMessage.textContent = "تم تحديث كلمة المرور.";
+      newPassword.value = "";
+    });
+
+    salesFilterForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderSalesReport();
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!state.currentRole) return;
+
+      const item = getMenuItem(Number(state.selectedMenuItemId));
+      const quantity = Number(quantityInput.value);
+      const existingLine = state.currentCart.find((line) => line.itemId === item.id);
+
+      if (existingLine) {
+        existingLine.quantity += quantity;
+        existingLine.total = existingLine.quantity * existingLine.unitPrice;
+      } else {
+        state.currentCart.push({
+          itemId: item.id,
+          name: item.name,
+          quantity,
+          unitPrice: item.price,
+          total: item.price * quantity,
+        });
+      }
+
+      quantityInput.value = "1";
+      dashboardMessage.textContent = "تمت إضافة الصنف إلى الطلب الحالي.";
+      renderAll();
+    }, true);
+
+    completeOrderBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (!state.currentCart.length) {
+        dashboardMessage.textContent = "أضف أصنافًا إلى الطلب الحالي أولًا.";
+        return;
+      }
+
+      const orderCode = generateOrderCode();
+      const finalOrder = {
+        id: Date.now(),
+        customer: `Order #${state.orderSequence}`,
+        code: orderCode,
+        items: state.currentCart.map((line) => ({ ...line })),
+        totalAmount: getCartTotal(),
+        status: "complete",
+        createdBy: state.currentRole,
+      };
+
+      state.currentCart.forEach((line) => {
+        state.salesRecords.push({
+          id: Date.now() + line.itemId,
+          itemId: line.itemId,
+          quantity: line.quantity,
+          amount: line.total,
+          soldAt: new Date().toISOString().slice(0, 16),
+          cashier: state.currentRole === "manager" ? "المدير" : "الكاشير",
+        });
+      });
+
+      state.orderSequence += 1;
+      state.orders.unshift(finalOrder);
+      state.selectedOrderId = finalOrder.id;
+      state.currentCart = [];
+      dashboardMessage.textContent = `تم الدفع بنجاح. رقم الطلب: ${orderCode}`;
+      renderAll();
+    }, true);
+
+    printInvoiceBtn.addEventListener("click", () => {
+      const selectedOrder = state.orders.find((order) => order.id === state.selectedOrderId);
+      if (!selectedOrder) {
+        dashboardMessage.textContent = "اختر طلبًا من القائمة لطباعة الفاتورة.";
+        return;
+      }
+      printInvoice(selectedOrder);
+    });
+
+    function renderEmployees() {
+      employeeList.innerHTML = "";
+      state.employees.forEach((employee) => {
+        const lateCount = employee.lateCount || 0;
+        const penalty = employee.penalty || 0;
+        const finalSalary = employee.salary - penalty;
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div class="list-item-top">
+            <strong>${employee.name}</strong>
+            <span>${currency(finalSalary)}</span>
+          </div>
+          <p class="meta">الوظيفة: ${employee.role} | مرات التأخير: ${lateCount} | العقوبة الحالية: ${currency(penalty)}</p>
+          <div class="form-stack">
+            <label>
+              الراتب
+              <input type="number" class="employee-salary-input" data-employee-id="${employee.id}" value="${employee.salary}">
+            </label>
+            <label>
+              الخصم
+              <input type="number" class="employee-penalty-input" data-employee-id="${employee.id}" value="${employee.penalty || 0}">
+            </label>
+            <label>
+              سبب الخصم
+              <input type="text" class="employee-reason-input" data-employee-id="${employee.id}" value="${employee.penaltyReason || ""}" placeholder="مثال: تأخير 20 دقيقة">
+            </label>
+            <label>
+              إيميل الموظف
+              <input type="email" class="employee-email-input" data-employee-id="${employee.id}" value="${employee.email || ""}" placeholder="employee@restaurant.com">
+            </label>
+          </div>
+          <div class="button-row">
+            <button type="button" class="secondary-btn apply-employee-btn" data-employee-id="${employee.id}">حفظ التعديل</button>
+            <button type="button" class="secondary-btn late-btn" data-employee-id="${employee.id}">تسجيل تأخير</button>
+            <button type="button" class="primary-btn send-employee-email-btn" data-employee-id="${employee.id}">إرسال رسالة الخصم</button>
+          </div>
+        `;
+        employeeList.appendChild(row);
+      });
+    }
+
+    function renderMenuList() {
+      menuList.innerHTML = "";
+      Object.keys(categoryLabels).forEach((categoryKey) => {
+        const items = state.menu.filter((item) => item.category === categoryKey);
+        if (!items.length) return;
+
+        const section = document.createElement("section");
+        section.className = "category-block";
+        section.innerHTML = `<h4>${categoryLabels[categoryKey]}</h4>`;
+
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          row.innerHTML = `
+            <div class="list-item-top">
+              <strong>${item.name}</strong>
+              <span>${currency(item.price)}</span>
+            </div>
+            <p class="meta">تصنيف: ${categoryLabels[item.category]}</p>
+            <button type="button" class="secondary-btn edit-menu-btn" data-menu-id="${item.id}">تعديل الصنف</button>
+          `;
+          section.appendChild(row);
+        });
+
+        menuList.appendChild(section);
+      });
+    }
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value.trim();
+      const role = Object.keys(state.credentials).find((key) => {
+        const account = state.credentials[key];
+        return account.email.toLowerCase() === email && account.password === password;
+      });
+
+      if (!role) {
+        loginMessage.textContent = "بيانات الدخول غير صحيحة.";
+        return;
+      }
+
+      showDashboard(role);
+    }, true);
+
+    employeeList.addEventListener("click", (event) => {
+      const button = event.target.closest(".late-btn");
+      if (!button) return;
+
+      const employee = state.employees.find((item) => item.id === Number(button.dataset.employeeId));
+      if (!employee) return;
+
+      employee.lateCount = (employee.lateCount || 0) + 1;
+      employee.penalty = (employee.penalty || 0) + 50;
+      dashboardMessage.textContent = `تم تسجيل تأخير على ${employee.name}.`;
+      renderAll();
+    });
+
+    menuList.addEventListener("click", (event) => {
+      const button = event.target.closest(".edit-menu-btn");
+      if (!button) return;
+
+      const item = state.menu.find((entry) => entry.id === Number(button.dataset.menuId));
+      if (!item) return;
+
+      state.editMenuItemId = item.id;
+      menuName.value = item.name;
+      menuCategory.value = item.category;
+      menuPrice.value = item.price;
+      dashboardMessage.textContent = `يمكنك الآن تعديل ${item.name}.`;
+    });
+
+    menuForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (state.currentRole !== "manager") {
+        passwordMessage.textContent = "هذه الصلاحية للمدير فقط.";
+        return;
+      }
+
+      if (state.editMenuItemId) {
+        const item = state.menu.find((entry) => entry.id === state.editMenuItemId);
+        if (item) {
+          item.name = menuName.value.trim();
+          item.category = menuCategory.value;
+          item.price = Number(menuPrice.value);
+        }
+        dashboardMessage.textContent = "تم تعديل الصنف بنجاح.";
+        state.editMenuItemId = null;
+      } else {
+        state.menu.push({
+          id: Date.now(),
+          name: menuName.value.trim(),
+          category: menuCategory.value,
+          price: Number(menuPrice.value),
+          image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cheeseburger.jpg",
+        });
+        dashboardMessage.textContent = "تمت إضافة الصنف بنجاح.";
+      }
+
+      menuName.value = "";
+      menuCategory.value = "food";
+      menuPrice.value = "";
+      renderAll();
+    }, true);
+
+    emailForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (state.currentRole !== "manager") {
+        passwordMessage.textContent = "هذه الصلاحية للمدير فقط.";
+        return;
+      }
+
+      state.credentials[emailRole.value].email = newEmail.value.trim().toLowerCase();
+      persistCredentials();
+      passwordMessage.textContent = "تم تحديث الإيميل.";
+      newEmail.value = "";
+    });
+
+    employeeList.addEventListener("click", (event) => {
+      const applyButton = event.target.closest(".apply-employee-btn");
+      const lateButton = event.target.closest(".late-btn");
+      const sendButton = event.target.closest(".send-employee-email-btn");
+      const clicked = applyButton || lateButton || sendButton;
+      if (!clicked) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const employee = state.employees.find((item) => item.id === Number(clicked.dataset.employeeId));
+      if (!employee) return;
+
+      const salaryInput = employeeList.querySelector(`.employee-salary-input[data-employee-id="${employee.id}"]`);
+      const penaltyInput = employeeList.querySelector(`.employee-penalty-input[data-employee-id="${employee.id}"]`);
+      const reasonInput = employeeList.querySelector(`.employee-reason-input[data-employee-id="${employee.id}"]`);
+      const emailField = employeeList.querySelector(`.employee-email-input[data-employee-id="${employee.id}"]`);
+
+      employee.salary = Number(salaryInput?.value || employee.salary);
+      employee.penalty = Number(penaltyInput?.value || 0);
+      employee.penaltyReason = reasonInput?.value.trim() || "";
+      employee.email = emailField?.value.trim() || "";
+
+      if (lateButton) {
+        employee.lateCount = (employee.lateCount || 0) + 1;
+        if (!employee.penaltyReason) {
+          employee.penaltyReason = "تأخير عن وقت الدوام";
+        }
+        dashboardMessage.textContent = `تم تسجيل تأخير على ${employee.name}.`;
+        renderAll();
+        return;
+      }
+
+      if (sendButton) {
+        if (!employee.email) {
+          dashboardMessage.textContent = "أدخل إيميل الموظف أولًا.";
+          return;
+        }
+
+        const subject = encodeURIComponent("إشعار خصم راتب");
+        const body = encodeURIComponent(
+          `مرحبًا ${employee.name}\n\nتم تسجيل خصم على راتبك.\nالراتب: ${employee.salary} ريال\nالخصم: ${employee.penalty} ريال\nالسبب: ${employee.penaltyReason || "لم يتم تحديد السبب"}\nالراتب بعد الخصم: ${employee.salary - employee.penalty} ريال\n\nالإدارة`
+        );
+        window.location.href = `mailto:${employee.email}?subject=${subject}&body=${body}`;
+        dashboardMessage.textContent = `تم تجهيز رسالة الخصم إلى ${employee.email}.`;
+        return;
+      }
+
+      dashboardMessage.textContent = `تم حفظ بيانات ${employee.name}.`;
+      renderAll();
+    }, true);
+
+    if (resetMenuFormBtn) {
+      resetMenuFormBtn.addEventListener("click", () => {
+        state.editMenuItemId = null;
+        menuName.value = "";
+        menuCategory.value = "food";
+        menuPrice.value = "";
+        dashboardMessage.textContent = "تم إلغاء وضع التعديل.";
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

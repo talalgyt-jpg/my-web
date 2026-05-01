@@ -1,0 +1,11 @@
+{
+  "name": "نظام مطعم متكامل",
+  "short_name": "نظام مطعم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3ef",
+  "theme_color": "#5f8f78",
+  "description": "نظام مطعم متكامل لإدارة الطلبات والمبيعات والموظفين."
+}

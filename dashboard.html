@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Restaurant Operations</p>
+        <h1 id="dashboardTitle">Dashboard</h1>
+        <p id="dashboardSubtitle" class="hero-copy"></p>
+      </div>
+      <div class="credentials-card">
+        <p class="credentials-title">Session Role</p>
+        <p id="sessionRoleLabel"></p>
+        <button id="logoutBtn" class="secondary-btn wide-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section class="panel dashboard-panel" id="dashboard">
+        <div class="stats-row">
+          <article class="stat-card">
+            <span>Open Orders</span>
+            <strong id="openOrdersCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Completed Orders</span>
+            <strong id="completedOrdersCount">0</strong>
+          </article>
+          <article class="stat-card manager-only">
+            <span>Total Sales</span>
+            <strong id="totalSalesValue">$0.00</strong>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="workspace-card menu-gallery-card full-span">
+            <div class="card-heading">
+              <h3>Menu Categories</h3>
+              <p>Food, drinks, meals, and offers are separated for faster ordering.</p>
+            </div>
+            <div id="menuGallery" class="category-sections"></div>
+          </section>
+
+          <section class="workspace-card">
+            <div class="card-heading">
+              <h3>New Order</h3>
+              <p>Cashiers can create and complete orders quickly from the counter.</p>
+            </div>
+
+            <form id="orderForm" class="form-stack">
+              <label>
+                Menu Item
+                <select id="menuSelect"></select>
+              </label>
+
+              <label>
+                Quantity
+                <input id="quantityInput" type="number" min="1" value="1" required>
+              </label>
+
+              <div class="button-row">
+                <button type="submit" class="primary-btn">Add Order</button>
+                <button type="button" id="completeOrderBtn" class="secondary-btn">Complete Selected</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="workspace-card">
+            <div class="card-heading">
+              <h3>Order Queue</h3>
+              <p>Track pending and completed restaurant orders.</p>
+            </div>
+            <div id="orderList" class="list-stack"></div>
+          </section>
+
+          <section class="workspace-card manager-only">
+            <div class="card-heading">
+              <h3>Menu Management</h3>
+              <p>Managers can add new items and prices.</p>
+            </div>
+
+            <form id="menuForm" class="form-stack">
+              <label>
+                Item Name
+                <input id="menuName" type="text" placeholder="Example: Pasta" required>
+              </label>
+
+              <label>
+                Category
+                <select id="menuCategory">
+                  <option value="food">Food</option>
+                  <option value="drinks">Drinks</option>
+                  <option value="meals">Meals</option>
+                  <option value="offers">Offers</option>
+                </select>
+              </label>
+
+              <label>
+                Price
+                <input id="menuPrice" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </label>
+
+              <button type="submit" class="primary-btn">Add Menu Item</button>
+            </form>
+
+            <div id="menuList" class="list-stack compact"></div>
+          </section>
+
+          <section class="workspace-card manager-only">
+            <div class="card-heading">
+              <h3>Role Security</h3>
+              <p>Managers can update the role passwords from here.</p>
+            </div>
+
+            <form id="passwordForm" class="form-stack">
+              <label>
+                Update Role
+                <select id="passwordRole">
+                  <option value="cashier">Cashier</option>
+                  <option value="manager">Manager</option>
+                </select>
+              </label>
+
+              <label>
+                New Password
+                <input id="newPassword" type="text" placeholder="New password" required>
+              </label>
+
+              <button type="submit" class="primary-btn">Save Password</button>
+            </form>
+
+            <div id="passwordMessage" class="message-box" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div id="loginMessage" class="message-box" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
